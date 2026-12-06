@@ -18,35 +18,24 @@ public:
         {
             return level;
         }
-        level = 1 + max(levels(root->left),levels(root->right));
+        int c = levels(root->left);
+        int b = levels(root->right);
+        level = 1 + max(c,b);
+        if(abs(c - b) > 1)
+        {
+            a++;
+        }
         return level;
     }
 
-    void balance(TreeNode* root)
-    {
-        if(root == NULL)
-        {
-            return;
-        }
-        if(abs(levels(root->left) - levels(root->right)) > 1)
-        {
-           a++;
-        }
-        else
-        {
-            balance(root->left);
-            balance(root->right);
-        }
-        return;
-
-    }
+  
 
     bool isBalanced(TreeNode* root) {
-        balance(root);
-        if(a == 0)
+        levels(root);
+        if(a > 0)
         {
-            return true;
+            return false;
         }
-        return false;
+        return true;
     }
 };
