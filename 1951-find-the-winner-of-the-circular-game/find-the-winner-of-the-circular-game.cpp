@@ -8,14 +8,12 @@ public:
         }
         while(q.size() != 1)
         {
-              int a = k;
-              while(a != 1)
-              {
+            for(int i = 1; i < k; i++)
+            {
                 q.push(q.front());
                 q.pop();
-                a--;
-              }
-              q.pop();
+            }
+            q.pop();
         }
         return q.front();
     }
