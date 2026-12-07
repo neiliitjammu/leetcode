@@ -39,27 +39,17 @@ public:
             }
             else
             {
-                same(p->left,q->left);
-                same(p->right,q->right);
+                same(p->left,q->right);
+                same(p->right,q->left);
                 return;
             }
          }
     }
 
-       TreeNode* invert(TreeNode* root)
-   {  TreeNode* a = new TreeNode(0);
-    if(root == NULL)
-    {
-        return NULL;
-    }
-    a->val = root->val;
-    a->right = invert(root->left);
-    a->left = invert(root->right);
-    return a;
-   }
+      
 
     bool isSymmetric(TreeNode* root) {
-        root->right = invert(root->right);
+        
         same(root->left,root->right);
         return ans;
     }
