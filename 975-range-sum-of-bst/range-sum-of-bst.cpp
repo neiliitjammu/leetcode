@@ -22,9 +22,16 @@ public:
     if(root->val >= low and root->val <= high)
     {
         sum += root->val;
+        range(root->left,low,high);
+        range(root->right,low,high);
     } 
-    range(root->left,low,high);
-    range(root->right,low,high);
+    else if(root->val > high)
+    {
+      range(root->left,low,high);
+    }
+    else
+    {
+    range(root->right,low,high);}
 
   }
     int rangeSumBST(TreeNode* root, int low, int high) {
