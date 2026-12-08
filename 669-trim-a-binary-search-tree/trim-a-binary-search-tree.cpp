@@ -28,25 +28,11 @@ public:
         {
            if(root->left != NULL)
            {
-            if(root->left->val < low)
-            {
-                root->left = trim(root->left->right,low,high);
-            }
-            else
-            {
-                root->left = trim(root->left,low,high);
-            }
+            root->left = trim(root->left,low,high);
            }
            if(root->right != NULL)
            {
-            if(root->right->val > high)
-            {
-                root->right = trim(root->right->left,low,high);
-            }
-            else
-            {
-                root->right = trim(root->right,low,high);
-            }
+            root->right = trim(root->right,low,high);
            }
         }
         return root;
