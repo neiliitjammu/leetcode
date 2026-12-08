@@ -13,10 +13,11 @@ class Solution {
 public:
 
     TreeNode* convert(vector<int>& nums, int low, int high)
-    {   TreeNode* root = new TreeNode(0);
+    {   
         if(low <= high)
         {     
             int mid = (low + high)/2;
+            TreeNode* root = new TreeNode(0);
             root->val = nums[mid];
             root->left = convert(nums,low,mid-1);
             root->right = convert(nums,mid+1,high);
