@@ -1,65 +1,65 @@
 class Solution {
 public:
-    vector<int> searchRange(vector<int>& nums, int target) {
-        int low = 0;
-        int high = nums.size() - 1;
-        if(nums.size() == 1)
+int first = -1;
+int last = -1;
+
+    void bs(vector<int>& nums, int target, int low, int high)
+    {
+        if(low <= high)
         {
-            if(target == nums[low])
-            {
-                vector<int> ans = {low,low};
-                return ans;
-            }
-            else
-            {
-                vector<int> ans = {-1,-1};
-                return ans;
-            }
-        }
-        int ans = -1;
-        int mid = (low + high)/2;
-        
-        while(low <= high)
-        {  mid = (low + high)/2; 
+            int mid = (low + high)/2;
             if(nums[mid] == target)
-            {   
-                
-                ans = mid;
-                high = mid - 1;
+            {
+                if(mid == 0 or nums[mid-1] != nums[mid])
+                {
+                    first = mid;
+                }
+                else
+                {
+                    bs(nums,target,low,mid-1);
+                }
             }
             else if(nums[mid] > target)
             {
-                high = mid - 1;
+                bs(nums,target,low,mid-1);
             }
             else
             {
-                low = mid + 1;
+                bs(nums,target,mid+1,high);
             }
         }
-        vector<int> sol;
-        sol.push_back(ans);
-        low = 0;
-        high = nums.size() - 1;
-        mid = (low + high)/2;
-        ans = -1;
-        while(low <= high)
-        {  mid = (low + high)/2; 
+    }
+
+    void b(vector<int>& nums, int target, int low, int high)
+    {
+        if(low <= high)
+        {
+            int mid = (low + high)/2;
             if(nums[mid] == target)
             {
-                ans = mid;
-                low = mid + 1;
+                if(mid == nums.size()-1 or nums[mid+1] != nums[mid])
+                {
+                    last = mid;
+                }
+                else
+                {
+                    b(nums,target,mid+1,high);
+                }
             }
             else if(nums[mid] > target)
             {
-                high = mid - 1;
+                b(nums,target,low,mid-1);
             }
             else
             {
-                low = mid + 1;
+                b(nums,target,mid+1,high);
             }
         }
-        sol.push_back(ans);
-        return sol;
-     
+    }
+
+    vector<int> searchRange(vector<int>& nums, int target) {
+        bs(nums,target,0,nums.size()-1);
+        b(nums,target,0,nums.size()-1);
+        return {first,last};
     }
 };
