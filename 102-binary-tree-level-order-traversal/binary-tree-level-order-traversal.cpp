@@ -11,36 +11,42 @@
  */
 class Solution {
 public:
-  queue<pair<TreeNode*,int>> q;
-vector<vector<int>> ans;
+   vector<vector<int>> ans;
+   queue<pair<TreeNode*,int>> q;
 
-    void BFS(TreeNode* root)
-{   if(root == NULL)
-{
-    return;
-}
-    q.push({root,0});
-    while(!q.empty())
-    {
-        if(ans.size() <= ((q.front()).second))
+   int level = 0;
+
+   void BFS(TreeNode* root, int lvl)
+   {
+        if(root == NULL)
         {
-            ans.push_back({(q.front()).first->val});
+            return;
         }
-        else
+        q.push({root,lvl});
+        while(!q.empty())
         {
-            ans[(q.front()).second].push_back((q.front()).first->val);
+            if(q.front().second == ans.size())
+            {
+                ans.push_back({(q.front().first)->val});
+            }
+            else
+            {
+                ans[q.front().second].push_back((q.front().first)->val);
+            }
+            if(q.front().first->left != NULL)
+            {
+                q.push({(q.front().first->left), (q.front().second + 1)});
+            }
+            if(q.front().first->right != NULL)
+            {
+                q.push({(q.front().first->right), (q.front().second + 1)});
+            }
+            q.pop();
         }
-        
-        if((q.front().first)->left != NULL)
-        {q.push({((q.front()).first->left),((q.front()).second + 1)});}
-        if((q.front().first)->right != NULL)
-        {q.push({((q.front()).first->right),((q.front()).second + 1)});}
-        q.pop();
-    }
-}
+   }
 
     vector<vector<int>> levelOrder(TreeNode* root) {
-        BFS(root);
+        BFS(root,0);
         return ans;
     }
 };
