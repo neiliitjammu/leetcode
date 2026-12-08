@@ -11,33 +11,35 @@
  */
 class Solution {
 public:
-    vector<TreeNode*> ans;
-    
-    void preorder(TreeNode* root)
-    {      
-           if(root == NULL)
-           {
-            return;
-           }
-           ans.push_back(root);
-           preorder(root->left);
-           preorder(root->right);
-          
-    }
+   vector<TreeNode*> ans;
+
+   void preorder(TreeNode* root)
+   {
+      if(root == NULL)
+      {
+        return;
+      }
+      
+      ans.push_back(root);
+      preorder(root->left);
+      
+      preorder(root->right);
+   }
 
     void flatten(TreeNode* root) {
-        preorder(root);
         if(root == NULL)
         {
             return;
         }
-        for(int i = 0; i < (ans.size() - 1); i++)
+        preorder(root);
+        int i;
+        for(i = 0; i < ans.size()-1; i++)
         {
-            ans[i]->left = NULL;
-            ans[i]->right = ans[i+1];
+              ans[i]->right = ans[i+1];
+              ans[i]->left = NULL;
         }
-        ans[ans.size() - 1]->right = NULL;
-        ans[ans.size() - 1]->left = NULL;
-        
+        ans[i]->right = NULL;
+        ans[i]->left = NULL;
+
     }
 };
