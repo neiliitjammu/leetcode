@@ -1,35 +1,43 @@
 class Solution {
 public:
-    int searchInsert(vector<int>& nums, int target) {
-        int low = 0;
-                int high = nums.size() - 1;
-                int ans = -1;
-                int mid = (low + high)/2;
+int idx = -1;
+    void bs(vector<int>& nums, int target, int low, int high)
+    {
+        if(low < high)
+        {
+            int mid = (low + high)/2;
+            if(nums[mid] == target)
+            {
+                idx = mid;
+            }
+            else if(nums[mid] >= target)
+            {
+                bs(nums,target,low,mid-1);
+            }
+            else
+            {
+                bs(nums,target,mid+1,high);
+            }
+        }
+        else
+        {
+            if(nums[low] == target)
+            {
+                idx = low;
+            }
+            else if(nums[low] < target)
+            {
+                idx = low + 1;
+            }
+            else
+            {
+                idx = low;
+            }
+        }
+    }
 
-                while(low <= high)
-                {  mid = (low + high)/2; 
-                    if(nums[mid] == target)
-                    {   
-                        ans = mid;
-                        high = mid - 1;
-                    }
-                    else if(nums[mid] > target)
-                    {
-                        high = mid - 1;
-                    }
-                    else
-                    {
-                        low = mid + 1;
-                    }
-                }
- 
-          if(ans == -1)
-          {
-              return high + 1;
-          }
-          else
-          {
-              return ans;
-          }
+    int searchInsert(vector<int>& nums, int target) {
+        bs(nums,target,0,nums.size()-1);
+        return idx;
     }
 };
