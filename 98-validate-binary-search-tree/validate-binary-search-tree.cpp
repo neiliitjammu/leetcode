@@ -11,30 +11,31 @@
  */
 class Solution {
 public:
-vector<int> ans;
+    class three{
+        public:
+        long long max;
+        long long min;
+        bool valid; 
+    };
 
-    void inorder(TreeNode* root)
+    three check(TreeNode* root)
     {
         if(root == NULL)
         {
-            return;
+            return {LLONG_MIN,LLONG_MAX,true};
         }
-        inorder(root->left);
-        ans.push_back(root->val);
-        inorder(root->right);
+        three a = check(root->left);
+        three b = check(root->right);
+        long long k = (long long)root->val;
+        long long maxi = max(k,max(a.max,b.max));
+        long long mini = min(k,min(a.min,b.min));
+    
+        bool validity = (k > a.max and k < b.min and a.valid and b.valid);
+        return {maxi,mini,validity};
     }
 
     bool isValidBST(TreeNode* root) {
-        inorder(root);
-        bool ansi = true;
-        for(int i = 0; i < ans.size() - 1; i++)
-        {
-           if(ans[i+1] <= ans[i])
-           {
-            ansi = false;
-            break;
-           }
-        }
-        return ansi;
+        
+        return check(root).valid;
     }
 };
