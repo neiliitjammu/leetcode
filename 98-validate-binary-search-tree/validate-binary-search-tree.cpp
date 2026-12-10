@@ -11,31 +11,51 @@
  */
 class Solution {
 public:
-    class three{
-        public:
-        long long max;
-        long long min;
-        bool valid; 
-    };
+    vector<int> ans;
 
-    three check(TreeNode* root)
+    void morris(TreeNode* root)
     {
-        if(root == NULL)
+        TreeNode* curr = root;
+        TreeNode* pre = root->left;
+
+        while(curr != NULL)
         {
-            return {LLONG_MIN,LLONG_MAX,true};
+            if(curr->left != NULL)
+            {
+               pre = curr->left;
+               while(pre->right != NULL and pre->right != curr)
+               {
+                  pre = pre->right;
+               }
+               if(pre->right == NULL)
+               {
+                pre->right = curr;
+                curr = curr->left;
+               }
+               else
+               {
+                pre->right = NULL;
+                ans.push_back(curr->val);
+                curr = curr->right;
+               }
+            }
+            else
+            {
+                ans.push_back(curr->val);
+                curr = curr->right;
+            }
         }
-        three a = check(root->left);
-        three b = check(root->right);
-        long long k = (long long)root->val;
-        long long maxi = max(k,max(a.max,b.max));
-        long long mini = min(k,min(a.min,b.min));
-    
-        bool validity = (k > a.max and k < b.min and a.valid and b.valid);
-        return {maxi,mini,validity};
     }
 
     bool isValidBST(TreeNode* root) {
-        
-        return check(root).valid;
+        morris(root);
+        for(int i = 0; i < ans.size() - 1; i++)
+        {
+            if(ans[i+1] <= ans[i])
+            {
+                return false;
+            }
+        }
+        return true;
     }
 };
