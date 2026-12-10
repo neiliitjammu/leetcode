@@ -10,61 +10,37 @@
  * };
  */
 class Solution {
-public:
-    TreeNode* a = new TreeNode(5);
-
-    void search(TreeNode* root, int val)
-    {
-        if(root == NULL)
+public:  
+    TreeNode* insert(TreeNode* root, int val)
+    {  TreeNode* ans = root;
+       while(((root->val > val) and (root->left != NULL)) or ((root->val < val) and (root->right != NULL)))
+       {
+        if(root->val > val)
         {
-            return;
+            root = root->left;
         }
-        if(root->left == NULL and root->right == NULL)
+        else
         {
-            if(val > root->val)
-            {
-                root->right = a;
-            }
-            else if(val < root->val)
-            {
-                root->left = a;
-            }
+            root = root->right;
         }
-        else 
-        {
-            if(root->val > val)
-            {
-                if(root->left == NULL)
-                {
-                    root->left = a;
-                }
-                else
-                {
-                    search(root->left,val);
-                }
-            }
-            else if(root->val < val)
-            {
-                if(root->right == NULL)
-                {
-                    root->right = a;
-                }
-                else
-                {
-                    search(root->right,val);
-                }
-            }
-        }
+       }
+       if(root->val > val)
+       {
+        root->left = new TreeNode(val);
+        return ans;
+       }
+       else
+       {
+        root->right = new TreeNode(val);
+        return ans;
+       }
     }
 
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        
-        a->val = val;
         if(root == NULL)
         {
-            return a;
+            return new TreeNode(val);
         }
-        search(root,val);
-        return root;
+        return insert(root, val);
     }
 };
