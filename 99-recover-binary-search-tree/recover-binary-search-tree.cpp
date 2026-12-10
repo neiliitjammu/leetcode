@@ -60,8 +60,18 @@ public:
          c.push_back(root);
          return;
        }
-       search(root->left,val);
-       search(root->right,val);
+       if(ans[0] < root->val and ans[1] < root->val)
+       {
+            search(root->left,val);
+       }
+       else if(ans[0] > root->val and ans[1] > root->val)
+       {
+       search(root->right,val);}
+       else
+       {
+        search(root->left,val);
+        search(root->right,val);
+       }
     }
     
     void recoverTree(TreeNode* root) {
