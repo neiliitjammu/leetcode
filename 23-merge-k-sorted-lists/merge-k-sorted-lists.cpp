@@ -10,108 +10,48 @@
  */
 class Solution {
 public:
-ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        ListNode *tempA, *tempB, *head, *temp;
-        tempA = list1;
-        tempB = list2;
-        head = NULL;
-        temp = head;
-        if(tempA == NULL and tempB != NULL)
-        {
-            return tempB;
-        }
-        if(tempB == NULL and tempA != NULL)
-        {
-            return tempA;
-        }
-        while(tempA != NULL and tempB != NULL)
-        {
-            if(tempA->val < tempB->val)
-            {
-                if(temp == NULL)
-                {
-                    head = tempA;
-                    temp = head;
-                    tempA = tempA->next;
-                    temp->next = NULL;
-                }
-                else
-                {
-                    temp->next = tempA;
-                    temp = tempA;
-                    tempA = tempA->next;
-                    temp->next = NULL;
-                }
-            }
-            else 
-            {
-                if(temp == NULL)
-                {
-                    head = tempB;
-                    temp = head;
-                    tempB = tempB->next;
-                    temp->next = NULL;
-                }
-                else
-                {
-                    temp->next = tempB;
-                    temp = tempB;
-                    tempB = tempB->next;
-                    temp->next = NULL;
-                }
-            }
-        }
-        if(tempA == NULL and tempB != NULL)
-        {
-            while(tempB != NULL)
-            {
-                temp->next = tempB;
-                    temp = tempB;
-                    tempB = tempB->next;
-                    temp->next = NULL;
-            }
-        }
-        else if(tempA != NULL and tempB == NULL)
-        {
-            while(tempA != NULL)
-            {
-                temp->next = tempA;
-                    temp = tempA;
-                    tempA = tempA->next;
-                    temp->next = NULL;
-            }
-        }
-        return head;
-    }
-
+typedef pair<int,int> l;
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        if(lists.size() == 0)
+        priority_queue<l,vector<l>,greater<l>> q;
+        int s = lists.size();
+        if(s == 0)
         {
             return NULL;
         }
-        if(lists.size() == 1)
-        {
-            return lists[0];
+        for(int i = 0; i < s; i++)
+        {  ListNode* k = lists[i];
+        if(lists[i] != NULL)
+        {lists[i] = lists[i]->next;
+          k->next = NULL;
+            q.push({k->val,i});}
         }
-        vector<ListNode*> temp;
-        int i = 0;
-        for(; i < lists.size() - 1; i += 2)
-        {
-           temp.push_back(mergeTwoLists(lists[i],lists[i+1]));       
+        ListNode* a = NULL;
+        ListNode* head = NULL;
+        while(!q.empty())
+        {   if(a == NULL)
+            {a = new ListNode(q.top().first) ;
+            head = a;
+            a->next = NULL;
+            }
+            else
+            {
+                a->next = new ListNode(q.top().first);
+                a = a->next;
+                a->next = NULL;
+            }
+            if(lists[q.top().second] != NULL)
+            {  int i = q.top().second;
+                ListNode* k = lists[i];
+        lists[i] = lists[i]->next;
+          k->next = NULL;
+          
+            q.push({k->val,i});
         }
-        if(i == lists.size() - 1)
-        {
-            temp.push_back(lists[i]);
+        q.pop();
+            } 
+            return head;
         }
-        if(temp.size() == 1)
-        {
-            return temp[0];
-        }
-        ListNode *head = mergeTwoLists(temp[0],temp[1]) ;
-        for(int j = 2; j < temp.size(); j++)
-        {
-           head = mergeTwoLists(head,temp[j]);          
-        }
-        return head;
-    }
+        
+
+    
 };
