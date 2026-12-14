@@ -1,53 +1,55 @@
 class MedianFinder {
 public:
-
-priority_queue<int> maxheap;
-priority_queue<int,vector<int>,greater<int>> minheap;
+    priority_queue <int> maxheap;
+    priority_queue<int,vector<int>,greater<int>> minheap;
     MedianFinder() {
         
     }
     
     void addNum(int num) {
-        if(minheap.size() == maxheap.size() and minheap.size() == 0)
+        if(minheap.size() == 0)
         {
-           maxheap.push(num);
+            minheap.push(num);
         }
         else
-        {if(num > maxheap.top())
-            {
-                minheap.push(num);
-            }
-            else
-            {
-                maxheap.push(num);
-            }
-       
-        if(minheap.size() > maxheap.size())
         {
-            maxheap.push(minheap.top());
-            minheap.pop();
+            if(num > minheap.top())
+                {
+                    minheap.push(num);
+                }
+                else
+                {
+                    maxheap.push(num);
+                }
+            if(!(abs((int)minheap.size() - (int)maxheap.size()) <= 1))
+            {
+                if(maxheap.size() > minheap.size())
+                {
+                    minheap.push(maxheap.top());
+                    maxheap.pop();
+                }
+                else{
+                    maxheap.push(minheap.top());
+                    minheap.pop();
+                }
+            }
         }
-        else if(minheap.size() < maxheap.size())
-        {
-            minheap.push(maxheap.top());
-            maxheap.pop();
-        }}
     }
     
     double findMedian() {
-        if(minheap.size() == maxheap.size())
+        if(maxheap.size() > minheap.size())
+        {
+            return (double)maxheap.top();
+        }
+        else if(maxheap.size() < minheap.size())
+        {
+            return (double)minheap.top();
+        }
+        else
         {
             return (minheap.top() + maxheap.top())/2.0;
         }
-        else if(minheap.size() > maxheap.size())
-        {
-            return (double)(minheap.top());
-        }
-        else if(maxheap.size() > minheap.size())
-        {
-            return (double)(maxheap.top());
-        }
-        return -1;
+        
     }
 };
 
