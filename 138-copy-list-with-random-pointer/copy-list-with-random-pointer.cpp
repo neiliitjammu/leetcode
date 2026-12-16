@@ -17,60 +17,39 @@ public:
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        Node* headA = NULL;
-        Node* tempA = headA;
-        Node* temp = head;
-
-        while(temp != NULL)
-        {   Node* newnode = new Node(temp->val);
-            if(tempA == NULL)
-            {
-                tempA = newnode;
-                headA = tempA;
+        unordered_map<Node*,Node*> rand;
+        Node* a;
+        
+        a = head;
+        Node *k = NULL;
+        Node *temp = NULL;
+        while(a != NULL)
+        {
+            if(k == NULL)
+            {   
+                k = new Node(a->val);
+                temp = k;
+               
             }
             else
             {
-                tempA->next = newnode;
-                tempA = tempA->next;
+                temp->next = new Node(a->val);
+                temp = temp->next;
             }
-            temp = temp->next;
+             rand[a] = temp;
+             a = a->next;
         }
-
-        temp = head;
-        tempA = headA;
-        
-        while(temp != NULL)
+        a = head;
+        temp = k;
+        while(a != NULL)
         {
-          
-          if(temp->random == NULL)
-          {
-            tempA->random = NULL;
-            temp = temp->next;
-            tempA = tempA->next;
-          }
-          else
-          { Node* rndm = temp->random;
-            Node* a = head;
-            int len = 0;
-            while(a != rndm)
+            if(a->random != NULL)
             {
-                a = a->next;
-                len++;
+                temp->random = rand[a->random];
             }
-            Node* tem = headA;
-            int t = 0;
-            while(t != len)
-            {
-                tem = tem->next;
-                t++;
-            }
-            tempA->random = tem;
+            a = a->next;
             temp = temp->next;
-            tempA = tempA->next;
-          }
         }
-
-        return headA;
-
+        return k;
     }
 };
