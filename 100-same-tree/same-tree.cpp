@@ -13,40 +13,34 @@ class Solution {
 public:
     bool ans = true;
 
-    void same(TreeNode* p, TreeNode* q)
+    void check(TreeNode* p, TreeNode* q)
     {
-         if(p == NULL and q == NULL)
-         {
-            return;
-         }
-         else if(p == NULL)
-         {
-            ans = false;
-            return;
-         }
-         else if(q == NULL)
-         {
-            ans = false;
-            return;
-         }
-         else
-         {
-            if(p->val != q->val)
-            {
-                ans = false;
-                return;
-            }
-            else
-            {
-                same(p->left,q->left);
-                same(p->right,q->right);
-                return;
-            }
-         }
+       if(p == NULL and q != NULL)
+       {
+        ans = false;
+        return;
+       }
+       else if(p != NULL and q == NULL)
+       {
+        ans = false;
+        return;
+       }
+       else if(p == NULL and q == NULL)
+       {
+        return;
+       }
+       if(q->val != p->val)
+       {
+        ans = false;
+        return;
+       }
+       check(p->left,q->left);
+       check(p->right,q->right);
+       
     }
 
     bool isSameTree(TreeNode* p, TreeNode* q) {
-        same(p,q);
+        check(p,q);
         return ans;
     }
 };
