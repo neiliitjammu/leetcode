@@ -11,46 +11,50 @@
  */
 class Solution {
 public:
-    
-    bool ans = true;
-
-    void same(TreeNode* p, TreeNode* q)
+TreeNode* invert(TreeNode* root)
     {
-         if(p == NULL and q == NULL)
-         {
-            return;
-         }
-         else if(p == NULL)
-         {
-            ans = false;
-            return;
-         }
-         else if(q == NULL)
-         {
-            ans = false;
-            return;
-         }
-         else
-         {
-            if(p->val != q->val)
-            {
-                ans = false;
-                return;
-            }
-            else
-            {
-                same(p->left,q->right);
-                same(p->right,q->left);
-                return;
-            }
-         }
+        if(root == NULL)
+        {
+            return NULL;
+        }
+        TreeNode* ro = new TreeNode(5);
+        ro->val = root->val;
+        ro->left = invert(root->right);
+        ro->right = invert(root->left);
+        return ro;
     }
 
-      
+    bool ans = true;
+
+    void check(TreeNode* p, TreeNode* q)
+    {
+       if(p == NULL and q != NULL)
+       {
+        ans = false;
+        return;
+       }
+       else if(p != NULL and q == NULL)
+       {
+        ans = false;
+        return;
+       }
+       else if(p == NULL and q == NULL)
+       {
+        return;
+       }
+       if(q->val != p->val)
+       {
+        ans = false;
+        return;
+       }
+       check(p->left,q->left);
+       check(p->right,q->right);
+       
+    }
 
     bool isSymmetric(TreeNode* root) {
-        
-        same(root->left,root->right);
+        root->left = invert(root->left);
+        check(root->left,root->right);
         return ans;
     }
 };
