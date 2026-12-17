@@ -11,28 +11,25 @@
  */
 class Solution {
 public:
-
-bool flag = true;
+    bool ans = true;
     
-    int levels(TreeNode *root)
-{
-    int lvl = 0;
-    if(root == NULL)
+    int level(TreeNode* root)
     {
-        return lvl;
+        if(root == NULL)
+        {
+            return 0;
+        }
+        int a = level(root->left);
+        int b = level(root->right);
+        if(abs(a - b) > 1)
+        {
+            ans = false;
+        }
+        return 1 + max(a,b);
     }
-    int b = levels(root->left);
-    int c = levels(root->right);
-    lvl = 1 + max(b,c);
-    if(abs(b - c) > 1)
-    {
-        flag = false;
-    }
-    return lvl;
-}
-     
+
     bool isBalanced(TreeNode* root) {
-        levels(root);
-        return flag;
+        level(root);
+        return ans;
     }
 };
