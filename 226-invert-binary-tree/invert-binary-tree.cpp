@@ -11,20 +11,20 @@
  */
 class Solution {
 public:
-   
-
-   TreeNode* invert(TreeNode* root)
-   {  TreeNode* a = new TreeNode(0);
-    if(root == NULL)
+    TreeNode* invert(TreeNode* root)
     {
-        return NULL;
+        if(root == NULL)
+        {
+            return NULL;
+        }
+        TreeNode* ro = new TreeNode(5);
+        ro->val = root->val;
+        ro->left = invert(root->right);
+        ro->right = invert(root->left);
+        return ro;
     }
-    a->val = root->val;
-    a->right = invert(root->left);
-    a->left = invert(root->right);
-    return a;
-   }
     TreeNode* invertTree(TreeNode* root) {
-        return invert(root);
+        TreeNode* a = invert(root);
+        return a;
     }
 };
