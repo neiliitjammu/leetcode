@@ -11,26 +11,28 @@
  */
 class Solution {
 public:
-    bool flag = false;
+    bool ans = false;
 
-    void Sum(TreeNode* root, int sum)
+    void check(TreeNode* root, int sum)
     {
-        if(root == NULL)
+       if(root == NULL)
+       {
+        return;
+       }
+       if(root->val == sum)
+       {
+        if(root->left == NULL and root->right == NULL)
         {
+            ans = true;
             return;
         }
-        if(sum == root->val)
-        {
-            if(root->left == NULL and root->right == NULL)
-            {
-                flag = true;
-            }
-        }
-        Sum(root->left, (sum - (root->val)));
-        Sum(root->right, (sum - (root->val)));
+       } 
+       check(root->left, sum - root->val);
+       check(root->right, sum - root->val);
     }
-    bool hasPathSum(TreeNode* root, int targetSum) {
-        Sum(root,targetSum);
-        return flag;
+
+    bool hasPathSum(TreeNode* root, int k) {
+        check(root,k);
+        return ans;
     }
 };
