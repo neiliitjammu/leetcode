@@ -11,41 +11,38 @@
  */
 class Solution {
 public:
+    int maxsum = INT_MIN;
 
-TreeNode* ans = new TreeNode(5);
-long long prevsum = LLONG_MIN;
-
-class three{
-    public:
-    long long maxi;
-    long long mini;
-    bool valid;
-    long long sum;
+    class four{
+        public:
+        long long Max;
+        long long Min;
+        long long Sum;
+        bool Valid;
     };
 
-    three check(TreeNode *root)
+    four check(TreeNode* root)
     {
-       if(root == NULL)
-       {
-        return {LLONG_MIN,LLONG_MAX,true};
-       }
-       long long a = (long long)root->val;
-       three b = check(root->left);
-       three c = check(root->right);
-       long long Max = max(a,max(b.maxi,c.maxi));
-       long long Min = min(a,min(b.mini,c.mini));
-       bool ansi = (root->val > b.maxi and root->val < c.mini and b.valid and c.valid);
-       long long Sum = a + b.sum + c.sum;
-       if(Sum > prevsum and ansi)
-       {
-        ans = root;
-        prevsum = Sum;
-       }
-       return {Max,Min,ansi,Sum};
+        if(root == NULL)
+        {
+            return {LLONG_MIN,LLONG_MAX,0LL,true};
+        }
+        four a = check(root->left);
+        four b = check(root->right);
+        long long c = (long long)root->val;
+        long long maxi = max(c, max(a.Max,b.Max));
+        long long mini = min(c,min(a.Min,b.Min));
+        long long sumi = root->val + a.Sum + b.Sum;
+        bool vali = (root->val > a.Max) and (root->val < b.Min) and a.Valid and b.Valid;
+        if(vali)
+        {
+            maxsum = max(maxsum,((int)(sumi)));
+        }
+        return {maxi,mini,sumi,vali};
     }
 
     int maxSumBST(TreeNode* root) {
         check(root);
-        return max(0LL,prevsum);
+        return max(0,maxsum);
     }
 };
