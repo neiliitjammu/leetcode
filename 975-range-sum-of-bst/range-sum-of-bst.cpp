@@ -13,31 +13,30 @@ class Solution {
 public:
     int sum = 0;
 
-    
-    void search(TreeNode* root, int low, int high)
+    void check(TreeNode *root, int low, int high)
     {
-        if(root == NULL)
-        {
+         if(root == NULL)
+         {
             return;
-        }
-        if(root->val <= high and root->val >= low)
-        {
+         }
+         if(root->val >= low and root->val <= high)
+         {
             sum += root->val;
-            search(root->left,low,high);
-            search(root->right,low,high);
-        }
-        else if(root->val > high)
-        {
-            search(root->left,low,high);
-        }
-        else
-        {
-            search(root->right,low,high);
-        }
+            check(root->right,low,high);
+            check(root->left,low,high);
+         }
+         else if(root->val < low)
+         {
+            check(root->right,low,high);
+         }
+         else if(root->val > high)
+         {
+            check(root->left,low,high);
+         }
     }
 
     int rangeSumBST(TreeNode* root, int low, int high) {
-        search(root,low,high);
+        check(root,low,high);
         return sum;
     }
 };
