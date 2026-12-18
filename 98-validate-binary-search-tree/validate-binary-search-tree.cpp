@@ -11,29 +11,32 @@
  */
 class Solution {
 public:
-    class three{
-    public:
-    long long maxi;
-    long long mini;
-    bool valid;
+    class four{
+        public:
+        long long Max;
+        long long Min;
+        long long Sum;
+        bool Valid;
     };
 
-    three check(TreeNode *root)
+    four check(TreeNode* root)
     {
-       if(root == NULL)
-       {
-        return {LLONG_MIN,LLONG_MAX,true};
-       }
-       long long a = (long long)root->val;
-       three b = check(root->left);
-       three c = check(root->right);
-       long long Max = max(a,max(b.maxi,c.maxi));
-       long long Min = min(a,min(b.mini,c.mini));
-       bool ans = (root->val > b.maxi and root->val < c.mini and b.valid and c.valid);
-       return {Max,Min,ans};
-    }
+        if(root == NULL)
+        {
+            return {LLONG_MIN,LLONG_MAX,0LL,true};
+        }
+        four a = check(root->left);
+        four b = check(root->right);
+        long long c = (long long)root->val;
+        long long maxi = max(c, max(a.Max,b.Max));
+        long long mini = min(c,min(a.Min,b.Min));
+        long long sumi = root->val + a.Sum + b.Sum;
+        bool vali = (root->val > a.Max) and (root->val < b.Min) and a.Valid and b.Valid;
+        return {maxi,mini,sumi,vali};
 
+    }
     bool isValidBST(TreeNode* root) {
-        return check(root).valid;
+        four k = check(root);
+        return k.Valid;
     }
 };
