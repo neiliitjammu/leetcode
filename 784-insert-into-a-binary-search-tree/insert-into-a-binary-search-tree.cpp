@@ -10,30 +10,58 @@
  * };
  */
 class Solution {
-public:  
+public:
+
     TreeNode* insert(TreeNode* root, int val)
-    {  TreeNode* ans = root;
-       while(((root->val > val) and (root->left != NULL)) or ((root->val < val) and (root->right != NULL)))
+    {
+       if(root == NULL)
+       {
+        return NULL;
+       }
+       if(root-> left != NULL and root->right != NULL)
        {
         if(root->val > val)
         {
-            root = root->left;
+            root->left = insert(root->left,val);
         }
-        else
+        else if(root->val < val)
         {
-            root = root->right;
+            root->right = insert(root->right,val);
         }
        }
-       if(root->val > val)
+       if(root->left == NULL and root->right != NULL)
        {
-        root->left = new TreeNode(val);
-        return ans;
+        if(root->val > val)
+        {
+            root->left = new TreeNode(val);
+            return root;
+        }
+        root->right = insert(root->right,val);
        }
-       else
+       if(root->left != NULL and root->right == NULL)
        {
-        root->right = new TreeNode(val);
-        return ans;
+        if(root->val < val)
+        {
+            root->right = new TreeNode(val);
+            return root;
+        }
+        root->left = insert(root->left,val);
        }
+       if(root->left == NULL and root->right == NULL)
+       {
+        if(root->val > val)
+        {
+            root->left = new TreeNode(val);
+            return root;
+        }
+         if(root->val < val)
+        {
+            root->right = new TreeNode(val);
+            return root;
+        }
+
+       }
+       return root;
     }
 
     TreeNode* insertIntoBST(TreeNode* root, int val) {
@@ -41,6 +69,6 @@ public:
         {
             return new TreeNode(val);
         }
-        return insert(root, val);
+         return insert(root,val);
     }
 };
