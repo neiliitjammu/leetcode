@@ -11,21 +11,21 @@
  */
 class Solution {
 public:
-
-    TreeNode* convert(vector<int>& nums, int low, int high)
-    {   
-        if(low <= high)
-        {     
-            int mid = (low + high)/2;
-            TreeNode* root = new TreeNode(0);
-            root->val = nums[mid];
-            root->left = convert(nums,low,mid-1);
-            root->right = convert(nums,mid+1,high);
-            return root;
-        }
+    TreeNode* generate(vector<int> nums, int low, int high)
+    {
+       if(low > high)
+       {
         return NULL;
+       }
+       TreeNode* root = new TreeNode(5);
+       int mid = (low + high)/2;
+       root->val = nums[mid];
+       root->left = generate(nums,low,mid-1);
+       root->right = generate(nums,mid + 1,high);
+       return root;
     }
+
     TreeNode* sortedArrayToBST(vector<int>& nums) {
-        return convert(nums,0,nums.size() - 1);
+        return generate(nums,0,nums.size()-1);
     }
 };
