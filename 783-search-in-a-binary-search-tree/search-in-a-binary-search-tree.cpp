@@ -11,30 +11,31 @@
  */
 class Solution {
 public:
-    TreeNode* a = NULL;
+    TreeNode* ans;
 
-    void search(TreeNode* root, int valu)
+    void search(TreeNode* root, int val)
     {
         if(root == NULL)
         {
             return;
         }
-        if(root->val == valu)
+        if(root->val == val)
         {
-          a = root;
+            ans = root;
+            return;
         }
-        else if(root->val > valu)
+        else if(root->val > val)
         {
-            search(root->left,valu);
+            search(root->left,val);
         }
-        else
+        else if(root->val < val)
         {
-            search(root->right,valu);
+            search(root->right,val);
         }
     }
 
     TreeNode* searchBST(TreeNode* root, int val) {
         search(root,val);
-        return a;
+        return ans;
     }
 };
