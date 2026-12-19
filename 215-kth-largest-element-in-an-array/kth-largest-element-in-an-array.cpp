@@ -1,16 +1,16 @@
 class Solution {
 public:
-    int findKthLargest(vector<int>& stones, int k) {
-        priority_queue<int> game;
-        int n = stones.size();
-        while(n--)
+    int findKthLargest(vector<int>& nums, int k) {
+        priority_queue<int> q;
+        for(int i: nums)
         {
-            game.push(stones[n]);
+            q.push(i);
         }
         for(int i = 1; i < k; i++)
         {
-            game.pop();
+            q.pop();
+
         }
-        return game.top();
+        return q.top();
     }
 };
