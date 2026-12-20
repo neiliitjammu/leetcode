@@ -10,48 +10,47 @@
  */
 class Solution {
 public:
-typedef pair<int,int> l;
+    typedef pair<int,ListNode*> l;
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         priority_queue<l,vector<l>,greater<l>> q;
-        int s = lists.size();
-        if(s == 0)
+        for(int i = 0; i < lists.size(); i++)
         {
-            return NULL;
+            if(lists[i] != NULL)
+            q.push({lists[i]->val,lists[i]});
         }
-        for(int i = 0; i < s; i++)
-        {  ListNode* k = lists[i];
-        if(lists[i] != NULL)
-        {lists[i] = lists[i]->next;
-          k->next = NULL;
-            q.push({k->val,i});}
-        }
-        ListNode* a = NULL;
-        ListNode* head = NULL;
+        ListNode* root = NULL;
+        ListNode* temp = NULL;
         while(!q.empty())
-        {   if(a == NULL)
-            {a = new ListNode(q.top().first) ;
-            head = a;
-            a->next = NULL;
-            }
-            else
-            {
-                a->next = new ListNode(q.top().first);
-                a = a->next;
-                a->next = NULL;
-            }
-            if(lists[q.top().second] != NULL)
-            {  int i = q.top().second;
-                ListNode* k = lists[i];
-        lists[i] = lists[i]->next;
-          k->next = NULL;
-          
-            q.push({k->val,i});
+        {
+           if(root == NULL)
+           {
+             root = q.top().second;
+             q.pop();
+             if(root->next != NULL)
+             {
+                q.push({root->next->val,root->next});
+             }
+             temp = root;
+             
+           }
+           else
+           {
+            ListNode* a = q.top().second;
+              temp->next = a;
+              temp = temp->next;
+              
+              q.pop();
+              if(a->next != NULL)
+              {
+                q.push({a->next->val,a->next});
+              }
+              
+           }
         }
-        q.pop();
-            } 
-            return head;
+        if(temp!= NULL)
+        {
+            temp->next = NULL;
         }
-        
-
-    
+        return root;
+    }
 };
