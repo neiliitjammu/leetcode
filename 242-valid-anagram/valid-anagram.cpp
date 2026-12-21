@@ -1,17 +1,17 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        unordered_map<char,int> map1;
-        unordered_map<char,int> map2;
-        for(char c: s)
+        unordered_map<char,int> m1;
+        unordered_map<char,int> m2;
+        for(char x: s)
         {
-            map1[c]++;
-        } 
-        for(char c: t)
-        {
-            map2[c]++;
+            m1[x]++;
         }
-        if(map1 == map2)
+        for(char x: t)
+        {
+            m2[x]++;
+        }
+        if(m1 == m2)
         {
             return true;
         }
