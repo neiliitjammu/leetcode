@@ -8,16 +8,16 @@
  */
 class Solution {
 public:
+   unordered_set<ListNode*> set;
     ListNode *detectCycle(ListNode *head) {
-         unordered_set<ListNode*> s;
         ListNode* temp = head;
         while(temp != NULL)
         {
-           if(s.find(temp) != s.end())
+           if(set.contains(temp))
            {
             return temp;
            }
-           s.insert(temp);
+           set.insert(temp);
            temp = temp->next;
         }
         return NULL;
