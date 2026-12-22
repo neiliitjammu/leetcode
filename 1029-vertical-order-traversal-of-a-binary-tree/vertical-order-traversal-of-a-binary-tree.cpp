@@ -11,44 +11,41 @@
  */
 class Solution {
 public:
-   
-   
-
-   void traversal(TreeNode* root, int idx, int lvl, vector<pair<int,pair<int,int>>> &ans)
+   void traverse(TreeNode* root, map<TreeNode*,pair<int,int>> &m, int idx, int lvl)
    {
      if(root == NULL)
      {
         return;
      }
-    ans.push_back({idx,{lvl,root->val}});
-    
-    traversal(root->left,idx - 1,lvl + 1,ans);
-    traversal(root->right,idx + 1,lvl + 1,ans);
+     m[root] = {idx,lvl};
+     traverse(root->left, m, idx - 1, lvl + 1);
+     traverse(root->right, m, idx + 1, lvl + 1);
    }
-   
-   
-    
-    vector<vector<int>> verticalTraversal(TreeNode* root) {
-    
-        vector<pair<int,pair<int,int>>> ans;
-        int index = 0;
-        traversal(root,index,0, ans);
-        vector<vector<int>> kutta;
-        int k = -1;
-        sort(ans.begin(),ans.end());
-        
-        for(int j = 0; j < ans.size(); j++)
-        {   
-            if(j == 0 or ans[j - 1].first != ans[j].first)
-            {
-                kutta.push_back({});
-                k++;
-            }
-            kutta[k].push_back(ans[j].second.second);
-            
-        }
-       
-        return kutta;
-    }
 
+    vector<vector<int>> verticalTraversal(TreeNode* root) {
+        map<TreeNode*,pair<int,int>> m;
+        traverse(root, m, 0, 0);
+        vector<vector<int>> ans;
+        for(pair<TreeNode*,pair<int,int>> x: m)
+        {
+            ans.push_back({x.second.first,x.second.second,x.first->val});
+        }
+        sort(ans.begin(),ans.end());
+        vector<vector<int>> sol;
+        int i = 0;
+        int j = INT_MIN;
+        vector<int> k;
+        while(i < ans.size())
+        {   k.clear();
+        j = ans[i][0];
+            while(i < (ans.size()) and (ans[i][0] == j))
+            {
+                   
+                   k.push_back(ans[i][2]);
+                   i++;
+            }
+           sol.push_back(k);
+        }
+        return sol;
+    }
 };
