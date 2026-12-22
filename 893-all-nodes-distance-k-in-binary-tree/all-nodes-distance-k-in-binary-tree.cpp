@@ -9,73 +9,76 @@
  */
 class Solution {
 public:
-     
-queue<pair<TreeNode*,int>> q;
-unordered_set<int> s;
-vector<int> ans;
 
-    void find(TreeNode* root, unordered_map<TreeNode*,TreeNode*> &parent)
+TreeNode* a = NULL;
+  vector<int> ans;
+    queue<pair<TreeNode*,int>> q;
+
+   
+
+    void paren(TreeNode *root, unordered_map<TreeNode*,TreeNode*> &parent)
     {
-      if(root == NULL)
-      {
-        return;
-      }
-      if(root->left != NULL)
-      {
-        parent[root->left] = root;
-      }
-      if(root->right != NULL)
-      {
-        parent[root->right] = root;
-      }
-      find(root->left,parent);
-      find(root->right,parent);
+        if(root == NULL)
+        {
+            return;
+        }
+        if(root->left == NULL and root->right != NULL)
+        {
+            parent[root->right] = root;
+        }
+        else if(root->left != NULL and root->right == NULL)
+        {
+            parent[root->left] = root;
+        }
+        else if(root->left != NULL and root->right != NULL)
+        {
+            parent[root->right] = root;
+            parent[root->left] = root;
+        }
+        paren(root->left,parent);
+        paren(root->right,parent);
     }
 
-    void game(TreeNode* root, unordered_map<TreeNode*,TreeNode*> &parent, int dist, int find, unordered_map<TreeNode*,bool> &visited)
+    void BFS(unordered_map<TreeNode*,TreeNode*> &parent, unordered_map<TreeNode*,bool> &mark, int k)
     {
-        q.push({root,dist});
-        visited[root] = true;
+        if(a == NULL)
+        {
+            return;
+        }
+        int t = 0;
+        q.push({a,t});
+        mark[a] = true;
         while(!q.empty())
         {
-            if(parent.contains(q.front().first) and !(visited.contains(parent[q.front().first])))
+            if((parent.contains(q.front().first)) and (!mark.contains(parent[q.front().first])))
             {
-                q.push({parent[q.front().first], q.front().second + 1});
-                visited[parent[q.front().first]] = true;
+                q.push({parent[q.front().first],q.front().second + 1});
+                mark[parent[q.front().first]] = true;
             }
-            if(q.front().first->left != NULL and !(visited.contains(q.front().first->left)))
+            if(q.front().first->left != NULL and (!mark.contains(q.front().first->left)))
             {
-                q.push({q.front().first->left, q.front().second + 1});
-                visited[q.front().first->left] = true;
+                q.push({q.front().first->left,q.front().second + 1});
+                mark[q.front().first->left] = true;
             }
-            if(q.front().first->right != NULL and !(visited.contains(q.front().first->right)))
+            if(q.front().first->right != NULL and (!mark.contains(q.front().first->right)))
             {
-                q.push({q.front().first->right, q.front().second + 1});
-                visited[q.front().first->right] = true;
+                q.push({q.front().first->right,q.front().second + 1});
+                mark[q.front().first->right] = true;
             }
-            if(q.front().second == find)
+            if(q.front().second == k)
             {
-                s.insert(q.front().first->val);
-            }
-            else if(q.front().second > find)
-            {
-                return;
+                ans.push_back(q.front().first->val);
             }
             q.pop();
         }
     }
-    
-   
+
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
+        unordered_map<TreeNode*,bool> mark;
         unordered_map<TreeNode*,TreeNode*> parent;
-        find(root,parent);
-        unordered_map<TreeNode*,bool> visited;
-        game(target,parent,0,k,visited);
-        
-        for(int x: s)
-        {
-          ans.push_back(x);
-        }
+        a = target;
+        paren(root,parent);
+        BFS(parent,mark,k);
         return ans;
     }
 };
