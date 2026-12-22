@@ -1,25 +1,19 @@
 class Solution {
 public:
     bool canConstruct(string ransomNote, string magazine) {
-        unordered_map<char,int> r;
-        unordered_map<char,int> m;
-
-        for(char c: ransomNote)
+        unordered_map<char,int> s1;
+        unordered_map<char,int> s2;
+        for(char s: ransomNote)
         {
-            r[c]++;
+            s1[s]++;
         }
-        for(char c: magazine)
+        for(char s: magazine)
         {
-            m[c]++;
+            s2[s]++;
         }
-
-        for(pair<char,int> c: r)
+        for(pair<char,int> s: s1)
         {
-            if(m.contains(c.first) and m[c.first] >= r[c.first])
-            {
-                continue;
-            }
-            else
+            if(s2[s.first] < s1[s.first])
             {
                 return false;
             }
