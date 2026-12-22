@@ -1,15 +1,18 @@
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
-        unordered_set<int> s;
-        for(int x: nums)
+       unordered_map<int,int> map;
+       for(int x: nums)
+       {
+        map[x]++;
+       } 
+       for(pair<int,int> x: map)
+       {
+        if(x.second >= 2)
         {
-            if(s.contains(x))
-            {
-                return true;
-            }
-            s.insert(x);
+            return true;
         }
-        return false;
+       }
+       return false;
     }
 };
