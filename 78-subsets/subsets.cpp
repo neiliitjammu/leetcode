@@ -17,6 +17,7 @@ public:
     vector<vector<int>> subsets(vector<int>& nums) {
         vector<int> a;
         generate(a, nums, 0);
+        
         return ans;
     }
 };
