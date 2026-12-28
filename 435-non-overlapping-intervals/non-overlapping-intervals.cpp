@@ -1,30 +1,27 @@
 class Solution {
 public:
-      static bool cmp(const vector<int> &a, const vector<int> &b)
-      {
-         if(a[1] < b[1])
-         {
-            return true;
-         }
-         return false;
-      }
+   static bool cmp(vector<int> &a, vector<int> &b)
+   {
+      return a[1] < b[1];
+   }
 
-    int eraseOverlapIntervals(vector<vector<int>>& intervals) {
-        sort(intervals.begin(), intervals.end(), cmp);
+    int eraseOverlapIntervals(vector<vector<int>>& nums) {
+        sort(nums.begin(), nums.end(), cmp);
         int ans = 0;
-        int time = intervals[0][1];
-        for(int i = 1; i < intervals.size(); i++)
+        int time = nums[0][1];
+        int i = 1;
+        while(i < nums.size())
         {
-           if(intervals[i][0] < time)
-           {
-
-            ans++;
-            
-           }
-           else
-           {
-            time = intervals[i][1];
-           }
+            if(nums[i][0] >= time)
+            {
+                i++;
+                time = nums[i - 1][1];
+            }
+            else
+            {
+                ans++;
+                i++;
+            }
         }
         return ans;
     }
