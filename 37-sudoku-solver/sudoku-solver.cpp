@@ -1,119 +1,143 @@
 class Solution {
 public:
-   bool sol = false;
-  
-
-       bool checkrow(int r, int c, char ct, vector<vector<char>>& board)
-       {
+   bool ans = true;
+   vector<vector<char>> sol;
+    bool checkrow(int r, int c, char ch, vector<vector<char>>& board)
+    {
         int i = r;
-          i--;
-           while(i >= 0)
-           {
-             if(board[i][c] == ct)
-             { 
-                  return false;
-             }
-             i--;
-           } 
-           i = r;
-          i++;
-           while(i < board.size())
-           {
-             if(board[i][c] == ct)
-             { 
-                  return false;
-             }
-             i++;
-           } 
-           return true;
-       }
-
-       bool checkcol(int r, int c, char ct, vector<vector<char>>& board)
-       {
         int j = c;
-          j--;
-           while(j >= 0)
-           {
-             if(board[r][j] == ct)
-             { 
-                  return false;
-             }
-             j--;
-           } 
-           j = c;
-          j++;
-           while(j < board.size())
-           {
-             if(board[r][j] == ct)
-             { 
-                  return false;
-             }
-             j++;
-           } 
-           return true;
-       }
+        //aage
+        i++;
+        while(i < board.size())
+        {
+            if(ch == board[i][j])
+            {
+                return false;
+            }
+            i++;
+        }
+        i = r;
+        j = c;
+        i--;
+        while(i >= 0)
+        {
+            if(ch == board[i][j])
+            {
+                return false;
+            }
+            i--;
+        }
+        return true;
+    }
 
-       bool checkbox(int r, int c, char ct, vector<vector<char>>& board)
-       {
-         int i = (r/3) * 3;
-         int j = (c/3) * 3;
-         for(int p = i; p <= i + 2; p++)
-         {
+    bool checkcol(int r, int c, char ch, vector<vector<char>>& board)
+    {
+        int i = r;
+        int j = c;
+        //aage
+        j++;
+        while(j < board.size())
+        {
+            if(ch == board[i][j])
+            {
+                return false;
+            }
+           j++;
+        }
+        i = r;
+        j = c;
+        j--;
+        while(j >= 0)
+        {
+            if(ch == board[i][j])
+            {
+                return false;
+            }
+            j--;
+        }
+        return true;
+    }
+
+    bool checkgrid(int row, int col, char ch,vector<vector<char>>& board)
+    {
+        int i = (row / 3) * 3;
+        int j = (col / 3) * 3;
+        for(int p = i; p <= i + 2; p++)
+        {
             for(int q = j; q <= j + 2; q++)
             {
-                if(board[p][q] == ct and p != r and q != c)
+                if(board[p][q] ==  ch and p != row and q != col)
                 {
                     return false;
                 }
             }
-         }
-         return true;
-       }
+        }
+        return true;
+    }
 
-   vector<vector<char>> jawab;
-    void solve(int row, int col, vector<vector<char>>& board)
+    void solve(vector<vector<char>>& board)
     {
-        
-         if(row == board.size() and !sol)
-         {
-            jawab = board;
-            sol = true;
-            return;
-         }
-         if(col == board.size())
-         {
-            col = 0;
-            row++;
-            if(row == board.size())
-            {
-            jawab = board;
-
-                return;
+        for(int i = 0; i < board.size(); i++)
+        {
+            for(int j = 0; j < board.size(); j++)
+            {char ch = board[i][j];
+                if((ch != '.' and checkcol(i,j,ch,board) and checkrow(i,j,ch,board) and checkgrid(i,j,ch,board)) or ch == '.')
+                {
+                    continue;
+                }
+                else
+                {
+                    ans = false;
+                    return;
+                }
             }
-         }
-         int i = row;
-         int j = col;
-         int r = row;
-         int c = col;
-         if(board[r][c] == '.')
-         {
+        }
+    }
+
+    void solve(int r, int c, vector<vector<char>>& board)
+    {
+        if(!sol.empty())
+        {
+            return;
+        }
+        if(r >= board.size())
+        {
+           sol = board;
+           return;
+        }
+
+        if(c == board.size())
+        {
+            c = 0;
+            r++;
+            if(r >= board.size())
+            {
+               sol = board;
+               return;
+            }
+        }
+
+        if(board[r][c] == '.')
+        {
             for(char ch = '1'; ch <= '9'; ch++)
             {
-                if(checkrow(i,j, ch,board) and checkcol(i,j,ch,board) and checkbox(i,j,ch,board))
+                if(checkcol(r,c,ch,board) and checkrow(r,c,ch,board) and checkgrid(r,c,ch,board))
                 {
                     board[r][c] = ch;
-                    solve(row, col + 1, board);
+                    solve(r,c + 1,board);
                     board[r][c] = '.';
                 }
             }
-         }
-         else
-         solve(row, col + 1, board);
+        }
+        else
+        {
+            solve(r,c + 1, board);
+        }
     }
 
     void solveSudoku(vector<vector<char>>& board) {
-        solve(0, 0, board);
-        board = jawab;
+        solve(0,0,board);
+        board = sol;
         return;
     }
 };
